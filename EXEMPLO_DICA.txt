@@ -1,0 +1,85 @@
+========================================
+EXEMPLO DE CONHECIMENTO PARA ADICIONAR
+========================================
+
+COPIE E COLE NO SISTEMA:
+
+Título:
+Estrutura de Desenvolvimento de Texto (Início, Meio, Final, Transição)
+
+Categoria:
+💡 Dica/Técnica
+
+Conteúdo:
+Quando você for desenvolver um tópico em um texto (por exemplo, um parágrafo de desenvolvimento em uma redação, artigo ou relatório técnico), ele precisa seguir uma estrutura lógica:
+
+🧩 1. Início — Apresentação da ideia principal
+
+É onde você introduz o tema do parágrafo, mostrando sobre o que vai falar.
+
+É a frase-tópico — a ideia central do parágrafo.
+
+Deve estar conectada ao tema geral do texto, mas sem ainda entrar em detalhes.
+
+📘 Exemplo:
+
+A tecnologia tem desempenhado um papel fundamental na transformação das relações de trabalho nas empresas modernas.
+
+⚙️ 2. Meio — Desenvolvimento da ideia
+
+Aqui você explica, argumenta e exemplifica a ideia principal.
+
+Apresente dados, causas, consequências, comparações ou exemplos reais.
+
+É a parte mais longa do parágrafo, onde você sustenta o que afirmou no início.
+
+📘 Exemplo:
+
+Com o avanço das ferramentas digitais, o trabalho remoto tornou-se uma realidade em diversos setores. Além disso, plataformas colaborativas permitem que equipes mantenham produtividade mesmo à distância.
+
+🧱 3. Final — Conclusão do tópico
+
+É o momento de fechar a ideia apresentada, reforçando o ponto de vista ou resultado.
+
+Pode conter uma síntese ou consequência lógica do que foi dito.
+
+Dá encerramento ao raciocínio daquele parágrafo.
+
+📘 Exemplo:
+
+Dessa forma, a integração entre tecnologia e ambiente corporativo redefine não apenas o local de trabalho, mas também a forma como as pessoas se relacionam profissionalmente.
+
+🔁 4. Transição — Conectar com o próximo tópico
+
+Por fim, você precisa criar uma ponte entre o parágrafo atual e o próximo.
+
+Serve para garantir fluidez e continuidade no texto.
+
+Pode ser uma palavra, expressão ou frase que introduz o próximo assunto.
+
+📘 Exemplo:
+
+No entanto, embora o trabalho remoto traga benefícios, também impõe desafios importantes relacionados à comunicação e à gestão de equipes.
+
+👉 Resumindo a estrutura:
+
+[Início] Apresenta a ideia principal.
+[Meio] Desenvolve com argumentos, exemplos ou dados.
+[Final] Fecha o raciocínio com síntese ou conclusão.
+[Transição] Prepara o leitor para o próximo tópico.
+
+Tags:
+escrita, comunicação, texto, redação, estrutura, desenvolvimento
+
+========================================
+COMO USAR:
+
+1. Acesse: Meu Conhecimento
+2. Clique: Adicionar Conhecimento
+3. Cole os dados acima
+4. Salve!
+
+Pronto! Sempre que precisar ensinar sobre escrita,
+você tem esse conteúdo salvo e organizado!
+========================================
+

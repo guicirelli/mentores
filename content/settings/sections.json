@@ -1,0 +1,163 @@
+{
+  "topRibbon": {
+    "enabled": true,
+    "message": "🎉 Promoção de Lançamento - 50% OFF nos primeiros 100 alunos!",
+    "closeable": true
+  },
+  "hero": {
+    "title": "Acelere sua Carreira com Mentoria de Verdade",
+    "subtitle": "Aprenda com profissionais que já trilharam o caminho que você quer seguir. Resultados reais, não apenas teoria.",
+    "ctaPrimary": "Quero Começar Agora",
+    "ctaSecondary": "Conhecer os Mentores",
+    "image": "/hero-image.png",
+    "stats": [
+      { "number": "500+", "label": "Alunos Transformados" },
+      { "number": "98%", "label": "Taxa de Satisfação" },
+      { "number": "4.9", "label": "Avaliação Média" }
+    ]
+  },
+  "about": {
+    "title": "Por Que Escolher a Mentores Academy?",
+    "content": "Somos uma plataforma que conecta profissionais em busca de crescimento com mentores experientes e comprovados no mercado. Nossa metodologia é baseada em resultados práticos e aplicáveis desde o primeiro dia.\n\nAcreditamos que o verdadeiro aprendizado acontece através da experiência compartilhada. Por isso, nossos mentores não apenas ensinam, mas caminham ao seu lado em cada etapa da jornada.",
+    "image": "/about-image.png"
+  },
+  "features": {
+    "title": "Nossos Diferenciais",
+    "subtitle": "Por que mais de 500 profissionais escolheram a Mentores Academy",
+    "items": [
+      {
+        "icon": "FiZap",
+        "title": "Resultados Rápidos",
+        "description": "Metodologia focada em aplicação prática. Veja resultados desde a primeira semana."
+      },
+      {
+        "icon": "FiShield",
+        "title": "Mentores Certificados",
+        "description": "Todos os mentores são profissionais ativos no mercado com resultados comprovados."
+      },
+      {
+        "icon": "FiStar",
+        "title": "Suporte Contínuo",
+        "description": "Acompanhamento personalizado e comunidade exclusiva para networking."
+      },
+      {
+        "icon": "FiTarget",
+        "title": "Foco em Metas",
+        "description": "Defina seus objetivos e receba um plano personalizado para alcançá-los."
+      },
+      {
+        "icon": "FiTrendingUp",
+        "title": "Crescimento Mensurável",
+        "description": "Acompanhe sua evolução com métricas claras e feedback constante."
+      },
+      {
+        "icon": "FiAward",
+        "title": "Certificação",
+        "description": "Receba certificado reconhecido pelo mercado ao concluir sua jornada."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Planos e Preços",
+    "subtitle": "Escolha o plano ideal para o seu momento",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "R$ 97",
+        "period": "/mês",
+        "features": [
+          "1 sessão de mentoria por mês",
+          "Acesso à comunidade exclusiva",
+          "Material de apoio",
+          "Suporte via chat"
+        ],
+        "cta": "Começar Agora",
+        "featured": false
+      },
+      {
+        "name": "Pro",
+        "price": "R$ 197",
+        "period": "/mês",
+        "features": [
+          "4 sessões de mentoria por mês",
+          "Acesso à comunidade exclusiva",
+          "Material de apoio premium",
+          "Suporte prioritário",
+          "Plano de carreira personalizado",
+          "Acesso a workshops exclusivos"
+        ],
+        "cta": "Melhor Escolha",
+        "featured": true
+      },
+      {
+        "name": "Enterprise",
+        "price": "R$ 497",
+        "period": "/mês",
+        "features": [
+          "Mentoria ilimitada",
+          "Todos os benefícios Pro",
+          "Consultor dedicado",
+          "Network com executivos",
+          "Participação em eventos VIP",
+          "Garantia de resultados"
+        ],
+        "cta": "Falar com Consultor",
+        "featured": false
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "O Que Dizem Nossos Alunos",
+    "items": [
+      {
+        "name": "João Silva",
+        "role": "Engenheiro de Software",
+        "avatar": "",
+        "rating": 5,
+        "text": "Em 3 meses consegui a promoção que buscava há 2 anos. A mentoria foi fundamental para entender o que faltava na minha carreira."
+      },
+      {
+        "name": "Maria Santos",
+        "role": "Gerente de Produtos",
+        "avatar": "",
+        "rating": 5,
+        "text": "O networking que fiz através da comunidade foi incrível. Hoje tenho conexões que abriram portas que eu nem imaginava."
+      },
+      {
+        "name": "Pedro Costa",
+        "role": "Designer UX/UI",
+        "avatar": "",
+        "rating": 5,
+        "text": "Meu mentor me ajudou a estruturar meu portfólio e em 1 mês recebi 3 propostas de emprego. Investimento que valeu muito a pena!"
+      },
+      {
+        "name": "Ana Oliveira",
+        "role": "Desenvolvedora Frontend",
+        "avatar": "",
+        "rating": 5,
+        "text": "A metodologia prática fez toda diferença. Aprendi muito mais aplicando do que apenas estudando teoria."
+      },
+      {
+        "name": "Carlos Mendes",
+        "role": "Tech Lead",
+        "avatar": "",
+        "rating": 5,
+        "text": "Consegui fazer a transição de desenvolvedor para liderança com segurança graças ao suporte do meu mentor."
+      },
+      {
+        "name": "Juliana Ribeiro",
+        "role": "Product Owner",
+        "avatar": "",
+        "rating": 5,
+        "text": "A comunidade é sensacional! Sempre tem alguém disposto a ajudar e compartilhar experiências."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Pronto para Transformar sua Carreira?",
+    "subtitle": "Junte-se a mais de 500 profissionais que já estão alcançando seus objetivos",
+    "button": "Quero Começar Agora",
+    "secondaryText": "Sem compromisso. Cancele quando quiser."
+  }
+}
+

@@ -1,0 +1,216 @@
+[
+  {
+    "id": 1,
+    "titulo": "Apresentação Inicial + Trilha Ignição",
+    "objetivo": "Conhecer/Atualizar Mentorado - Definir a Rota",
+    "detalhamento": "Primeira sessão para conhecer a pessoa mentorada, identificar habilidades técnicas e comportamentais. Traçar um plano de evolução estratégico e personalizado. Apresentar o cronograma, escolher missão e fixar compromissos.",
+    "cor": "bg-emerald-600",
+    "materiaisEnvio": [
+      "Manual do Instituto Organizacionista",
+      "Apresentação do Mercado Internacional",
+      "Cronograma Completo da Mentoria",
+      "Prática: Conhecendo Você",
+      "Prática: Comercial de 30 Segundos",
+      "Template: Mapa do Projeto (caso necessário)",
+      "Gamificação de Hábitos"
+    ],
+    "perguntasGuia": [
+      "Conte um pouco sobre a sua família direta (tem filhos, pets?)",
+      "Qual seu atual momento dentro da sua carreira profissional?",
+      "Está trabalhando atualmente?",
+      "Quais são seus hobbies criativos?",
+      "Como você espera que a mentoria mudará sua vida?",
+      "Caso os resultados esperados venham, quais mudanças acontecerão na sua vida?",
+      "Diga 5 palavras-chaves sobre o seu perfil profissional",
+      "Liste 3 empregos ou projetos do seu portfólio",
+      "Liste 3 passatempos ou interesses seus",
+      "Descreva 3 realizações de vida importantes"
+    ],
+    "desafios": [
+      "Completar a prática 'Conhecendo Você' com todas as respostas",
+      "Preparar seu 'Comercial de 30 Segundos'",
+      "Caso necessário, criar o Mapa do Projeto para elucidar ideias",
+      "Fixar compromisso com a mentoria",
+      "Escolher 3 atributos que te descrevem",
+      "Postar apresentação no LinkedIn ou Discord do Instituto"
+    ]
+  },
+  {
+    "id": 2,
+    "titulo": "Trilha Ignição + Habilidades Técnicas",
+    "objetivo": "Construir Trilha Personalizada",
+    "detalhamento": "Aprofundamento da Trilha Ignição com foco em habilidades técnicas essenciais. Construção da trilha personalizada usando Mapa do Projeto e Comercial de 30 Segundos.",
+    "cor": "bg-emerald-500",
+    "materiaisEnvio": [
+      "Prática: Mapa do Projeto (apresentação completa)",
+      "Prática: Comercial de 30 Segundos (template)",
+      "Roadmap de tecnologias para o mercado internacional",
+      "Acesso à IA @goshDev para suporte técnico ilimitado",
+      "Lista de recursos e cursos recomendados",
+      "Checklist de habilidades fundamentais"
+    ],
+    "perguntasGuia": [
+      "Quais tecnologias são mais relevantes para seus objetivos?",
+      "Qual seu nível atual em cada tecnologia escolhida?",
+      "Quanto tempo disponível você tem para estudar por semana?",
+      "Já tem um foco/nicho definido ou precisa fazer brainstorm?",
+      "Quais projetos práticos te interessam desenvolver?",
+      "Como você se apresentaria profissionalmente em 30 segundos?"
+    ],
+    "desafios": [
+      "Completar o Mapa do Projeto com sua trilha personalizada",
+      "Gravar e enviar seu Comercial de 30 Segundos",
+      "Estudar pelo menos 5 horas das tecnologias definidas",
+      "Criar mini-projeto aplicando conhecimento adquirido",
+      "Interagir com @goshDev diariamente",
+      "Começar a Gamificação de Hábitos (tarefas obrigatórias e adicionais)"
+    ]
+  },
+  {
+    "id": 3,
+    "titulo": "Parear Mercado + Treinamentos Especiais",
+    "objetivo": "Mapear Demanda e Desenvolver Habilidades",
+    "detalhamento": "Fase de pareamento de skills com o mercado. Pesquisas para identificar skills mais desejadas, serviços procurados, público-alvo e estrutura de preços. Treinamentos especiais: Gamificação de Hábitos, Mensagens Padrões e Acompanhamento Semanal.",
+    "cor": "bg-teal-600",
+    "materiaisEnvio": [
+      "Guia: Pareamento de Skills (pesquisas de mercado)",
+      "Lista de plataformas freelancer internacionais (Upwork, etc)",
+      "Template de perfil profissional otimizado",
+      "Mensagens Padrões para prospecção",
+      "Sistema de Acompanhamento Semanal",
+      "Gamificação de Hábitos (aprofundamento)",
+      "Estrutura de preços do mercado internacional"
+    ],
+    "perguntasGuia": [
+      "Quais são as skills mais desejadas da sua área?",
+      "Quais os serviços e produtos mais procurados?",
+      "Quem é e onde está o seu público-alvo específico?",
+      "Qual a estrutura de preços praticada na área?",
+      "Você prefere trabalhar como freelancer ou CLT remoto?",
+      "Como está sua presença online atualmente (LinkedIn, portfólio)?",
+      "Está acompanhando tendências e dados do mercado?"
+    ],
+    "desafios": [
+      "Fazer pesquisa completa de pareamento de skills",
+      "Mapear demanda do mercado na sua área",
+      "Encontrar e listar 5+ serviços que você pode oferecer",
+      "Criar perfil otimizado em plataformas freelancer",
+      "Aplicar Gamificação de Hábitos diariamente",
+      "Usar Mensagens Padrões para prospectar 5 oportunidades",
+      "Fixar compromisso com acompanhamento semanal"
+    ]
+  },
+  {
+    "id": 4,
+    "titulo": "Vitrine + Treinamentos Especiais",
+    "objetivo": "Apresentação Comercial e Posicionamento",
+    "detalhamento": "Criar a VITRINE profissional: portfólio, perfil Upwork, LinkedIn. Elementos: título com palavras-chave, descrição, cases, projetos e depoimentos. Treinamentos: Gestão de Tarefas, Bushido 3.0 e Acompanhamento Semanal.",
+    "cor": "bg-emerald-700",
+    "materiaisEnvio": [
+      "Guia: Sua Vitrine (elementos básicos)",
+      "Template de portfólio profissional",
+      "Checklist de otimização (Upwork, LinkedIn, portfólio)",
+      "Exemplos de títulos com palavras-chave",
+      "Como solicitar e apresentar depoimentos",
+      "Treinamento: Gestão de Tarefas",
+      "Programa Bushido 3.0 (bem-estar e performance)",
+      "Sistema de Acompanhamento Semanal"
+    ],
+    "perguntasGuia": [
+      "Você já tem portfólio online? Como está?",
+      "Seu perfil no LinkedIn está otimizado com palavras-chave?",
+      "Quais cases/projetos você pode destacar?",
+      "Como você se apresenta profissionalmente hoje?",
+      "Qual é seu diferencial competitivo?",
+      "Você tem depoimentos de clientes ou empregadores anteriores?",
+      "Sua vitrine é persuasiva e comunica valor em poucos segundos?",
+      "Precisa de suporte com Bushido 3.0 (bem-estar)?"
+    ],
+    "desafios": [
+      "Criar/atualizar vitrine completa (portfólio + Upwork + LinkedIn)",
+      "Incluir: título c/ palavras-chave, descrição, cases, projetos",
+      "Solicitar 3 depoimentos de trabalhos anteriores",
+      "Garantir que vitrine comunica o que você FAZ pelo mercado",
+      "Implementar Gestão de Tarefas (Kanban, Método Ágil)",
+      "Começar programa Bushido 3.0 se necessário",
+      "Manter Acompanhamento Semanal ativo"
+    ]
+  },
+  {
+    "id": 5,
+    "titulo": "MVP + Treinamentos",
+    "objetivo": "Mínimo Viável do Produto - Projeto Você StartUp",
+    "detalhamento": "Lançar sua ideia ou projeto através do MVP. Aplicar técnicas de StartUp: customização da prática, estabelecimento de KPI's, gestão estratégica de tarefas. Treinamentos: Programação Web para Iniciantes e Uso de Templates/Pré-moldados.",
+    "cor": "bg-teal-700",
+    "materiaisEnvio": [
+      "Metodologia MVP - Mínimo Viável do Produto",
+      "Projeto Você StartUp (material completo)",
+      "Gestão Estratégica de Tarefas",
+      "Pirâmide da Informação",
+      "Quadro Kanban e Método Ágil",
+      "Estabelecimento de KPI's",
+      "Treinamento: Programação Web Para Iniciantes",
+      "Treinamento: Usando Templates/Pré-moldados",
+      "Template de proposta comercial",
+      "Contratos e termos de serviço modelo"
+    ],
+    "perguntasGuia": [
+      "Você já tem um projeto/cliente em andamento?",
+      "Qual tipo de MVP faz mais sentido para você (carreira ou empreendimento)?",
+      "Quais são os maiores desafios na execução?",
+      "Como você gerencia prazos e entregas atualmente?",
+      "Quais KPI's fazem sentido para acompanhar seu progresso?",
+      "Está usando Quadro Kanban e Método Ágil?",
+      "Precisa de treinamento em programação web ou templates?"
+    ],
+    "desafios": [
+      "Desenvolver MVP funcional do seu projeto",
+      "Estabelecer 3-5 KPI's principais para acompanhar",
+      "Implementar Quadro Kanban para gestão de tarefas",
+      "Aplicar Método Ágil (sprints semanais)",
+      "Conseguir primeiro job pago ou avançar em projeto atual",
+      "Completar treinamento: Programação Web ou Templates",
+      "Fazer apresentação/demo do MVP"
+    ]
+  },
+  {
+    "id": 6,
+    "titulo": "Divulgação + Nova Tração",
+    "objetivo": "Ampliação e Resultados Mensuráveis",
+    "detalhamento": "Fase final: divulgação do trabalho, acompanhamento de KPI's e geração de relatórios de impacto. Nova Tração com IA, Funil de Vendas e Empreendedorismo na prática. Foco em resultados sustentáveis e autossuficiência profissional.",
+    "cor": "bg-emerald-800",
+    "materiaisEnvio": [
+      "Estratégias de Divulgação profissional",
+      "Sistema de Acompanhamento de KPI's",
+      "Template de Relatórios de Impacto do Programa",
+      "Treinamento: Criando com Inteligência Artificial",
+      "Treinamento: Funil de Vendas completo",
+      "Treinamento: Empreendedorismo na Prática",
+      "Guia de networking efetivo",
+      "Templates de conteúdo para redes sociais",
+      "Plano de crescimento pós-mentoria",
+      "Certificado de conclusão da Trilha Ignição"
+    ],
+    "perguntasGuia": [
+      "Quais resultados mensuráveis você alcançou até aqui?",
+      "Como estão seus KPI's estabelecidos na Fase 5?",
+      "Qual sua estratégia de divulgação e crescimento?",
+      "Como está seu pipeline de oportunidades/clientes?",
+      "Como você pretende escalar (time, automação, especialização)?",
+      "Está usando IA para otimizar seu trabalho?",
+      "Precisa de suporte com funil de vendas?",
+      "Quais são seus próximos passos para autossuficiência profissional?"
+    ],
+    "desafios": [
+      "Apresentar Relatório de Impacto completo (KPI's, resultados)",
+      "Implementar estratégia com Inteligência Artificial no trabalho",
+      "Criar ou otimizar Funil de Vendas",
+      "Publicar 3+ conteúdos sobre sua área (divulgação)",
+      "Fazer 5+ novos contatos estratégicos (networking)",
+      "Conseguir depoimento de cliente para vitrine",
+      "Criar plano de ação para próximos 3-6 meses",
+      "Atingir autossuficiência profissional em 30 dias!"
+    ]
+  }
+]
+

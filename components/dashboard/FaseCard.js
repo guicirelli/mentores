@@ -1,293 +1,254 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   FiCheckCircle, 
-  FiCircle, 
-  FiPlus, 
   FiTrash2, 
-  FiChevronDown, 
-  FiChevronUp,
+  FiEdit,
+  FiCalendar,
   FiFileText,
-  FiHelpCircle,
-  FiTarget,
-  FiEdit
+  FiX,
+  FiDownload,
+  FiAlertTriangle
 } from 'react-icons/fi';
 
 export default function FaseCard({ 
   fase, 
-  faseInfo, 
-  mentoradoId, 
-  onToggleConcluida, 
-  onAddAnotacao, 
-  onDeleteAnotacao 
+  mentoradoId,
+  mentoradoNome,
+  onDeleteFase,
+  onUpdateRascunho,
+  onUpdateFase
 }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [novaAnotacao, setNovaAnotacao] = useState('');
-  const [activeTab, setActiveTab] = useState('anotacoes'); // anotacoes, materiais, perguntas, desafios
+  const [rascunhoTemp, setRascunhoTemp] = useState(fase.rascunho || '');
+  const [showRascunho, setShowRascunho] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editData, setEditData] = useState({
+    data: fase.data,
+    concluida: fase.concluida
+  });
 
-  const handleAddAnotacao = (e) => {
-    e.preventDefault();
-    if (novaAnotacao.trim()) {
-      onAddAnotacao(mentoradoId, fase.id, novaAnotacao);
-      setNovaAnotacao('');
+  // Sincroniza rascunho quando a fase é atualizada
+  useEffect(() => {
+    setRascunhoTemp(fase.rascunho || '');
+    // Se já tem rascunho, mostrar automaticamente
+    if (fase.rascunho && fase.rascunho.trim()) {
+      setShowRascunho(true);
+    }
+  }, [fase.rascunho]);
+
+  const handleSaveRascunho = () => {
+    if (rascunhoTemp !== fase.rascunho) {
+      onUpdateRascunho(mentoradoId, fase.id, rascunhoTemp);
     }
   };
 
-  const formatarData = (dataISO) => {
-    const data = new Date(dataISO);
-    return data.toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+  const handleOpenEdit = () => {
+    setEditData({
+      data: fase.data,
+      concluida: fase.concluida
     });
+    setShowEditModal(true);
+  };
+
+  const handleSaveEdit = () => {
+    // Atualiza a data e gera novo título baseado no nome do mentorado e na data
+    const dataObj = new Date(editData.data + 'T00:00:00');
+    const primeiroNome = mentoradoNome.split(' ')[0]; // Primeiro nome
+    const novoTitulo = `Fase ${primeiroNome} ${dataObj.toLocaleDateString('pt-BR')}`;
+    
+    onUpdateFase(mentoradoId, fase.id, {
+      data: editData.data,
+      titulo: novoTitulo,
+      concluida: editData.concluida
+    });
+    setShowEditModal(false);
+  };
+
+  const handleDeleteFromEdit = () => {
+    setShowEditModal(false);
+    onDeleteFase(fase.id, fase.titulo);
+  };
+
+  const handleDownloadTXT = () => {
+    // Cria o conteúdo do arquivo TXT
+    const conteudo = fase.rascunho || 'Nenhuma anotação registrada.';
+    const dataFormatada = new Date(fase.data + 'T00:00:00').toLocaleDateString('pt-BR');
+    
+    const textoCompleto = `${fase.titulo}\nData: ${dataFormatada}\n\n${'='.repeat(50)}\n\nANOTAÇÕES DA SESSÃO:\n\n${conteudo}\n\n${'='.repeat(50)}\n\nGerado em: ${new Date().toLocaleString('pt-BR')}`;
+    
+    // Cria o blob e faz o download
+    const blob = new Blob([textoCompleto], { type: 'text/plain;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${fase.titulo.replace(/[/\\?%*:|"<>]/g, '-')}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
   };
 
   return (
     <div className={`
-      bg-white dark:bg-gray-800 rounded-lg shadow-md border-l-4 overflow-hidden
+      bg-white rounded-lg shadow-sm border-l-4 overflow-hidden
       ${fase.concluida ? 'border-green-500' : 'border-emerald-600'}
     `}>
-      {/* Header */}
-      <div className="p-6">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2">
-              <button
-                onClick={() => onToggleConcluida(mentoradoId, fase.id)}
-                className="transition-colors"
-              >
-                {fase.concluida ? (
-                  <FiCheckCircle size={24} className="text-green-500" />
-                ) : (
-                  <FiCircle size={24} className="text-gray-400 hover:text-emerald-500" />
-                )}
-              </button>
-              <div>
-                <h3 className="font-bold text-lg">Fase {faseInfo.id}</h3>
-                <p className="text-sm text-gray-600">{faseInfo.titulo}</p>
+      <div className="p-4">
+        {/* Header com título e botão de editar */}
+        <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleOpenEdit}
+              className="p-1 hover:bg-emerald-50 text-emerald-600 rounded transition-colors"
+              title="Editar sessão"
+            >
+              <FiEdit size={14} />
+            </button>
+            <h3 className="font-bold text-base text-gray-900">{fase.titulo}</h3>
+            {fase.concluida && (
+              <div className="flex items-center gap-1 text-green-600">
+                <FiCheckCircle size={16} />
+                <span className="font-semibold text-sm">Concluído</span>
               </div>
-            </div>
-            
-            <div className="ml-9">
-              <p className="text-sm font-medium text-emerald-600 mb-1">
-                {faseInfo.objetivo}
-              </p>
-              <p className="text-sm text-gray-600">
-                {faseInfo.detalhamento}
-              </p>
-            </div>
+            )}
           </div>
 
-          <button
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors ml-4"
-          >
-            {isExpanded ? <FiChevronUp size={20} /> : <FiChevronDown size={20} />}
-          </button>
+          {!fase.concluida && (
+            <button
+              onClick={() => {
+                if (showRascunho) {
+                  handleSaveRascunho();
+                  setShowRascunho(false);
+                } else {
+                  setShowRascunho(true);
+                }
+              }}
+              className="px-4 py-2 bg-emerald-700 text-white text-sm font-semibold rounded-lg hover:bg-emerald-800 transition-colors shadow-md"
+            >
+              {showRascunho ? 'Salvar' : 'Escrever'}
+            </button>
+          )}
         </div>
 
-        {/* Badge de Status */}
-        <div className="ml-9 mt-3">
-          <span className={`
-            inline-block px-3 py-1 rounded-full text-xs font-medium
-            ${fase.concluida 
-              ? 'bg-green-100 text-green-700' 
-              : 'bg-yellow-100 text-yellow-700'
-            }
-          `}>
-            {fase.concluida ? 'Concluída' : 'Em Andamento'}
-          </span>
-          <span className="ml-3 text-sm text-gray-500">
-            {fase.anotacoes.length} anotação(ões)
-          </span>
-        </div>
+        {/* Anotações */}
+        <textarea
+          value={rascunhoTemp}
+          onChange={(e) => setRascunhoTemp(e.target.value)}
+          placeholder={fase.concluida ? "Sessão concluída - anotações bloqueadas para edição" : "Digite aqui suas anotações da sessão..."}
+          className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-0 focus:border-gray-300 text-gray-900 text-sm min-h-[150px] resize-y ${showRascunho && !fase.concluida ? 'bg-white cursor-text' : 'bg-gray-50 cursor-default'}`}
+          readOnly={!showRascunho || fase.concluida}
+        />
       </div>
 
-      {/* Área Expandida - Tabs */}
-      {isExpanded && (
-        <div className="border-t border-gray-200 bg-white">
-          {/* Tabs Navigation */}
-          <div className="flex border-b border-gray-200 bg-white px-6">
-            <button
-              onClick={() => setActiveTab('anotacoes')}
-              className={`
-                px-4 py-3 font-medium text-sm flex items-center gap-2 border-b-2 transition-colors
-                ${activeTab === 'anotacoes' 
-                  ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400' 
-                  : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-                }
-              `}
-            >
-              <FiEdit size={16} />
-              Anotações ({fase.anotacoes.length})
-            </button>
-            <button
-              onClick={() => setActiveTab('materiais')}
-              className={`
-                px-4 py-3 font-medium text-sm flex items-center gap-2 border-b-2 transition-colors
-                ${activeTab === 'materiais' 
-                  ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400' 
-                  : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-                }
-              `}
-            >
-              <FiFileText size={16} />
-              Materiais
-            </button>
-            <button
-              onClick={() => setActiveTab('perguntas')}
-              className={`
-                px-4 py-3 font-medium text-sm flex items-center gap-2 border-b-2 transition-colors
-                ${activeTab === 'perguntas' 
-                  ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400' 
-                  : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-                }
-              `}
-            >
-              <FiHelpCircle size={16} />
-              Perguntas Guia
-            </button>
-            <button
-              onClick={() => setActiveTab('desafios')}
-              className={`
-                px-4 py-3 font-medium text-sm flex items-center gap-2 border-b-2 transition-colors
-                ${activeTab === 'desafios' 
-                  ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400' 
-                  : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-                }
-              `}
-            >
-              <FiTarget size={16} />
-              Desafios
-            </button>
-          </div>
-
-          {/* Tab Content */}
-          <div className="p-6">
-            {/* ANOTAÇÕES */}
-            {activeTab === 'anotacoes' && (
-              <div>
-                <h4 className="font-semibold mb-4">Suas Anotações sobre o Mentorado</h4>
-                
-                {/* Lista de Anotações */}
-                <div className="space-y-3 mb-4">
-                  {fase.anotacoes.length === 0 ? (
-                    <p className="text-sm text-gray-500 italic">
-                      Nenhuma anotação ainda. Adicione observações importantes sobre o progresso do mentorado nesta fase.
-                    </p>
-                  ) : (
-                    fase.anotacoes.map((anotacao) => (
-                      <div
-                        key={anotacao.id}
-                        className="bg-white p-4 rounded-lg border border-gray-200"
-                      >
-                        <div className="flex justify-between items-start mb-2">
-                          <p className="text-sm text-gray-700 flex-1">{anotacao.texto}</p>
-                          <button
-                            onClick={() => onDeleteAnotacao(mentoradoId, fase.id, anotacao.id)}
-                            className="p-1 hover:bg-red-50 rounded text-red-600 transition-colors ml-2"
-                            title="Excluir anotação"
-                          >
-                            <FiTrash2 size={16} />
-                          </button>
-                        </div>
-                        <p className="text-xs text-gray-500">
-                          {formatarData(anotacao.data)}
-                        </p>
-                      </div>
-                    ))
-                  )}
+      {/* Modal de Edição da Sessão */}
+      {showEditModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl animate-scale-in">
+            {/* Header */}
+            <div className="gradient-brand p-6 rounded-t-2xl">
+              <div className="flex items-center justify-between">
+                <div className="flex-1">
+                  <h2 className="text-2xl font-bold text-white mb-1">Editar Sessão</h2>
+                  <p className="text-emerald-100 text-sm">Alterar dados da sessão de mentoria</p>
                 </div>
-
-                {/* Formulário Nova Anotação */}
-                <form onSubmit={handleAddAnotacao} className="flex gap-2">
-                  <input
-                    type="text"
-                    value={novaAnotacao}
-                    onChange={(e) => setNovaAnotacao(e.target.value)}
-                    placeholder="Digite uma nova anotação sobre o mentorado..."
-                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
+                <div className="flex items-center gap-2">
                   <button
-                    type="submit"
-                    className="px-4 py-2 bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 transition-colors whitespace-nowrap flex items-center gap-2"
+                    onClick={handleDownloadTXT}
+                    className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-all duration-200 text-white font-semibold text-sm flex items-center gap-2"
+                    title="Baixar anotações em TXT"
                   >
-                    <FiPlus size={16} />
-                    Adicionar
+                    <FiDownload size={18} />
+                    TXT
                   </button>
-                </form>
+                  <button
+                    onClick={() => setShowEditModal(false)}
+                    className="p-2 hover:bg-white/20 rounded-lg transition-all duration-200 text-white"
+                    title="Fechar"
+                  >
+                    <FiX size={20} />
+                  </button>
+                </div>
               </div>
-            )}
+            </div>
 
-            {/* MATERIAIS */}
-            {activeTab === 'materiais' && (
+            {/* Form */}
+            <div className="p-6 space-y-5">
               <div>
-                <h4 className="font-semibold mb-2">Materiais para Enviar ao Mentorado</h4>
-                <p className="text-sm text-gray-600 mb-4">
-                  Estes são os materiais recomendados para compartilhar com o mentorado nesta fase:
+                <label className="block text-sm font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                  <FiCalendar size={16} className="text-emerald-600" />
+                  Data da Sessão
+                </label>
+                <input
+                  type="date"
+                  value={editData.data}
+                  onChange={(e) => setEditData({ ...editData, data: e.target.value })}
+                  className="input text-lg text-gray-900 cursor-pointer"
+                  style={{ colorScheme: 'light' }}
+                />
+                <p className="text-xs text-gray-600 mt-1.5">
+                  O nome será atualizado para: <strong>Fase {mentoradoNome.split(' ')[0]} {new Date(editData.data + 'T00:00:00').toLocaleDateString('pt-BR')}</strong>
                 </p>
-                <ul className="space-y-2">
-                  {faseInfo.materiaisEnvio?.map((material, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-200"
-                    >
-                      <FiFileText className="text-emerald-600 mt-0.5 flex-shrink-0" size={18} />
-                      <span className="text-sm text-gray-700 dark:text-gray-300">{material}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-            )}
 
-            {/* PERGUNTAS GUIA */}
-            {activeTab === 'perguntas' && (
-              <div>
-                <h4 className="font-semibold mb-2">Perguntas para Fazer ao Mentorado</h4>
-                <p className="text-sm text-gray-600 mb-4">
-                  Use estas perguntas como guia durante a sessão de mentoria:
-                </p>
-                <ul className="space-y-3">
-                  {faseInfo.perguntasGuia?.map((pergunta, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200"
-                    >
-                      <div className="w-6 h-6 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">{index + 1}</span>
-                      </div>
-                      <span className="text-sm text-gray-700 dark:text-gray-300">{pergunta}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-200">
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={editData.concluida}
+                    onChange={(e) => setEditData({ ...editData, concluida: e.target.checked })}
+                    className="w-5 h-5 text-emerald-600 rounded focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                  />
+                  <span className="text-sm font-semibold text-gray-900">
+                    Marcar sessão como concluída
+                  </span>
+                </label>
               </div>
-            )}
 
-            {/* DESAFIOS */}
-            {activeTab === 'desafios' && (
-              <div>
-                <h4 className="font-semibold mb-2">Desafios para o Mentorado</h4>
-                <p className="text-sm text-gray-600 mb-4">
-                  Desafios práticos para o mentorado completar durante esta fase:
-                </p>
-                <ul className="space-y-3">
-                  {faseInfo.desafios?.map((desafio, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200 hover:border-blue-300 transition-colors"
-                    >
-                      <FiTarget className="text-emerald-600 mt-0.5 flex-shrink-0" size={18} />
-                      <span className="text-sm text-gray-700 dark:text-gray-300">{desafio}</span>
-                    </li>
-                  ))}
-                </ul>
+              {/* Botões */}
+              <div className="flex gap-3 pt-4 border-t border-gray-200">
+                <button
+                  type="button"
+                  onClick={() => setShowEditModal(false)}
+                  className="flex-1 px-4 py-2 border-2 border-gray-300 text-gray-900 font-semibold rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveEdit}
+                  className="flex-1 btn btn-primary flex items-center justify-center gap-2"
+                >
+                  <FiCheckCircle size={18} />
+                  Salvar
+                </button>
               </div>
-            )}
+
+              {/* Zona de Perigo - Excluir (apenas se não concluída) */}
+              {!editData.concluida && (
+                <div className="pt-4 border-t border-gray-200">
+                  <p className="text-xs text-gray-700 mb-3">Zona de Perigo</p>
+                  <button
+                    type="button"
+                    onClick={handleDeleteFromEdit}
+                    className="w-full px-4 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center gap-2"
+                  >
+                    <FiTrash2 size={18} />
+                    Excluir Sessão
+                  </button>
+                </div>
+              )}
+
+              {editData.concluida && (
+                <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <p className="text-xs text-yellow-800 flex items-start gap-2">
+                    <FiAlertTriangle size={14} className="mt-0.5 flex-shrink-0" />
+                    <span>Sessões concluídas não podem ser excluídas. Desmarque "Concluída" se desejar excluir.</span>
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
     </div>
   );
 }
-

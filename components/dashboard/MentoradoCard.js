@@ -24,11 +24,11 @@ export default function MentoradoCard({ mentorado }) {
               )}
             </div>
             <div className="flex-1 min-w-0">
-            <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">
+            <h3 className="font-bold text-lg text-gray-900 text-white group-hover:text-emerald-600 group-hover:text-emerald-400 transition-colors truncate">
               {mentorado.nome}
             </h3>
               {mentorado.email && (
-                <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-sm text-gray-500 text-gray-400 truncate">
                   {mentorado.email}
                 </p>
               )}
@@ -40,19 +40,19 @@ export default function MentoradoCard({ mentorado }) {
               <FiClock size={12} />
               Fase {faseAtual}/6
             </div>
-            <FiArrowRight className="text-gray-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
+            <FiArrowRight className="text-gray-400 group-hover:text-emerald-600 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
           </div>
         </div>
 
         {/* Barra de Progresso Melhorada */}
         <div className="mb-4">
-          <div className="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">
+          <div className="flex justify-between text-xs font-medium text-gray-600 text-gray-400 mb-2">
             <span>Progresso Geral</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-emerald-600 text-emerald-400 font-semibold">
               {Math.round(progresso)}%
             </span>
           </div>
-          <div className="relative w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+          <div className="relative w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
             <div
               className="absolute top-0 left-0 h-full bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-full transition-all duration-500 ease-out"
               style={{ width: `${progresso}%` }}
@@ -63,8 +63,8 @@ export default function MentoradoCard({ mentorado }) {
         </div>
 
         {/* Info Adicional Melhorada */}
-        <div className="flex items-center justify-between text-sm pt-3 border-t border-gray-100 dark:border-gray-700">
-          <span className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
+        <div className="flex items-center justify-between text-sm pt-3 border-t border-gray-100">
+          <span className="flex items-center gap-2 text-gray-600 text-gray-400">
             <FiCheckCircle size={16} className={fasesConcluidas > 0 ? "text-green-500" : "text-gray-400"} />
             <span className="font-medium">{fasesConcluidas}/6 completas</span>
           </span>
@@ -75,7 +75,7 @@ export default function MentoradoCard({ mentorado }) {
             </span>
           )}
           {progresso > 0 && progresso < 100 && (
-            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+            <span className="text-xs text-emerald-600 text-emerald-400 font-medium">
               Em progresso
             </span>
           )}

@@ -21,6 +21,19 @@ export default function Sidebar({ isOpen, onClose, onExpandChange }) {
     setMentorados(getMentorados());
   }, [router.asPath]); // Recarrega quando muda de página
 
+  useEffect(() => {
+    // Listener para recarregar quando um mentorado é adicionado/atualizado
+    const handleMentoradoUpdate = () => {
+      setMentorados(getMentorados());
+    };
+
+    window.addEventListener('mentorado-updated', handleMentoradoUpdate);
+
+    return () => {
+      window.removeEventListener('mentorado-updated', handleMentoradoUpdate);
+    };
+  }, []);
+
   const toggleSidebar = () => {
     setIsExpanded(!isExpanded);
   };
@@ -49,18 +62,18 @@ export default function Sidebar({ isOpen, onClose, onExpandChange }) {
         }}
       >
         {/* Botão Toggle no Topo */}
-        <div className={`flex items-center ${isExpanded ? 'justify-between px-2' : 'justify-center'} mb-8 flex-shrink-0`}>
+        <div className={`flex items-center mb-8 flex-shrink-0 ${isExpanded ? 'justify-between pl-2 pr-8' : 'justify-center'}`}>
           {isExpanded && (
-            <h2 className="text-base font-bold text-transparent bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text whitespace-nowrap tracking-wide">
-              Painel do Mentor
+            <h2 className="text-base font-bold text-transparent bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text whitespace-nowrap tracking-wide uppercase">
+              Portal do Mentor
             </h2>
           )}
           <button
             onClick={toggleSidebar}
-            className="p-2.5 hover:bg-gray-800/60 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95"
+            className="p-2 hover:bg-gray-800/60 rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 flex-shrink-0"
             title={isExpanded ? 'Fechar menu' : 'Abrir menu'}
           >
-            <FiMenu size={22} className="text-white" />
+            <FiMenu size={20} className="text-white" />
           </button>
         </div>
 
@@ -68,20 +81,13 @@ export default function Sidebar({ isOpen, onClose, onExpandChange }) {
           {/* Home */}
           <Link
             href="/"
-            onClick={(e) => {
-              if (!isExpanded) {
-                e.preventDefault();
-                return;
-              }
-              onClose?.();
-            }}
+            onClick={() => onClose?.()}
             className={`
-              group flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 overflow-hidden
+              group flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 overflow-hidden cursor-pointer
               ${router.pathname === '/'
                 ? 'bg-emerald-700 text-white shadow-lg'
                 : 'text-gray-400 hover:bg-gray-800/50 hover:text-white'
               }
-              ${!isExpanded ? 'cursor-default' : 'cursor-pointer'}
             `}
             title={!isExpanded ? 'Recursos' : ''}
           >
@@ -92,20 +98,13 @@ export default function Sidebar({ isOpen, onClose, onExpandChange }) {
           {/* Meu Conhecimento */}
           <Link
             href="/conhecimento"
-            onClick={(e) => {
-              if (!isExpanded) {
-                e.preventDefault();
-                return;
-              }
-              onClose?.();
-            }}
+            onClick={() => onClose?.()}
             className={`
-              group flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 overflow-hidden
+              group flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 overflow-hidden cursor-pointer
               ${router.pathname === '/conhecimento'
                 ? 'bg-emerald-700 text-white shadow-lg'
                 : 'text-gray-400 hover:bg-gray-800/50 hover:text-white'
               }
-              ${!isExpanded ? 'cursor-default' : 'cursor-pointer'}
             `}
             title={!isExpanded ? 'Conhecimento' : ''}
           >
@@ -119,14 +118,8 @@ export default function Sidebar({ isOpen, onClose, onExpandChange }) {
           {/* Mentorados - Expansível */}
           <div>
             <button
-              onClick={(e) => {
-                if (!isExpanded) {
-                  e.preventDefault();
-                  return;
-                }
-                setMentoradosOpen(!mentoradosOpen);
-              }}
-              className={`w-full group flex items-center justify-between px-4 py-3 rounded-xl transition-colors duration-200 text-gray-400 hover:bg-gray-800/50 hover:text-white ${!isExpanded ? 'cursor-default' : 'cursor-pointer'}`}
+              onClick={() => isExpanded && setMentoradosOpen(!mentoradosOpen)}
+              className={`w-full group flex items-center justify-between px-4 py-3 rounded-xl transition-colors duration-200 text-gray-400 hover:bg-gray-800/50 hover:text-white overflow-hidden ${isExpanded ? 'cursor-pointer' : 'cursor-default'}`}
               title={!isExpanded ? `Mentorados (${mentorados.length})` : ''}
             >
               <div className="flex items-center gap-3 overflow-hidden">
@@ -153,15 +146,9 @@ export default function Sidebar({ isOpen, onClose, onExpandChange }) {
                   <Link
                     key={mentorado.id}
                     href={`/mentorado/${mentorado.id}`}
-                    onClick={(e) => {
-                      if (!isExpanded) {
-                        e.preventDefault();
-                        return;
-                      }
-                      onClose?.();
-                    }}
+                    onClick={() => onClose?.()}
                     className={`
-                      block px-4 py-2 rounded-lg text-sm transition-colors truncate
+                      block px-4 py-2 rounded-lg text-sm transition-colors truncate cursor-pointer
                       ${router.asPath === `/mentorado/${mentorado.id}`
                         ? 'bg-emerald-600/20 text-emerald-400 font-medium'
                         : 'text-gray-400 hover:text-white hover:bg-gray-800/30'
@@ -184,25 +171,18 @@ export default function Sidebar({ isOpen, onClose, onExpandChange }) {
         <div className="flex-shrink-0 pb-2">
           <Link
             href="/manual"
-            onClick={(e) => {
-              if (!isExpanded) {
-                e.preventDefault();
-                return;
-              }
-              onClose?.();
-            }}
+            onClick={() => onClose?.()}
             className={`
-              group flex items-center ${isExpanded ? 'gap-3 px-4' : 'justify-center px-1'} py-3 rounded-xl transition-colors duration-200
+              group flex items-center gap-3 px-4 py-3 rounded-xl transition-colors duration-200 overflow-hidden cursor-pointer
               ${router.pathname === '/manual'
                 ? 'bg-emerald-700 text-white shadow-lg'
                 : 'text-gray-400 hover:bg-gray-800/50 hover:text-white'
               }
-              ${!isExpanded ? 'cursor-default' : 'cursor-pointer'}
             `}
             title={!isExpanded ? 'Manual do Mentor' : ''}
           >
             <FiBook size={20} className="flex-shrink-0" />
-            {isExpanded && <span className="font-medium">Manual do Mentor</span>}
+            <span className={`font-medium whitespace-nowrap transition-opacity duration-200 ${isExpanded ? 'opacity-100' : 'opacity-0'}`}>Manual do Mentor</span>
           </Link>
         </div>
       </aside>

@@ -40,7 +40,7 @@
     "titulo": "Trilha Ignição + Habilidades Técnicas",
     "objetivo": "Construir Trilha Personalizada",
     "detalhamento": "Aprofundamento da Trilha Ignição com foco em habilidades técnicas essenciais. Construção da trilha personalizada usando Mapa do Projeto e Comercial de 30 Segundos.",
-    "cor": "bg-emerald-500",
+    "cor": "bg-emerald-600",
     "materiaisEnvio": [
       "Prática: Mapa do Projeto (apresentação completa)",
       "Prática: Comercial de 30 Segundos (template)",
@@ -71,7 +71,7 @@
     "titulo": "Parear Mercado + Treinamentos Especiais",
     "objetivo": "Mapear Demanda e Desenvolver Habilidades",
     "detalhamento": "Fase de pareamento de skills com o mercado. Pesquisas para identificar skills mais desejadas, serviços procurados, público-alvo e estrutura de preços. Treinamentos especiais: Gamificação de Hábitos, Mensagens Padrões e Acompanhamento Semanal.",
-    "cor": "bg-teal-600",
+    "cor": "bg-emerald-600",
     "materiaisEnvio": [
       "Guia: Pareamento de Skills (pesquisas de mercado)",
       "Lista de plataformas freelancer internacionais (Upwork, etc)",
@@ -105,7 +105,7 @@
     "titulo": "Vitrine + Treinamentos Especiais",
     "objetivo": "Apresentação Comercial e Posicionamento",
     "detalhamento": "Criar a VITRINE profissional: portfólio, perfil Upwork, LinkedIn. Elementos: título com palavras-chave, descrição, cases, projetos e depoimentos. Treinamentos: Gestão de Tarefas, Bushido 3.0 e Acompanhamento Semanal.",
-    "cor": "bg-emerald-700",
+    "cor": "bg-emerald-600",
     "materiaisEnvio": [
       "Guia: Sua Vitrine (elementos básicos)",
       "Template de portfólio profissional",
@@ -141,7 +141,7 @@
     "titulo": "MVP + Treinamentos",
     "objetivo": "Mínimo Viável do Produto - Projeto Você StartUp",
     "detalhamento": "Lançar sua ideia ou projeto através do MVP. Aplicar técnicas de StartUp: customização da prática, estabelecimento de KPI's, gestão estratégica de tarefas. Treinamentos: Programação Web para Iniciantes e Uso de Templates/Pré-moldados.",
-    "cor": "bg-teal-700",
+    "cor": "bg-emerald-600",
     "materiaisEnvio": [
       "Metodologia MVP - Mínimo Viável do Produto",
       "Projeto Você StartUp (material completo)",
@@ -178,7 +178,7 @@
     "titulo": "Divulgação + Nova Tração",
     "objetivo": "Ampliação e Resultados Mensuráveis",
     "detalhamento": "Fase final: divulgação do trabalho, acompanhamento de KPI's e geração de relatórios de impacto. Nova Tração com IA, Funil de Vendas e Empreendedorismo na prática. Foco em resultados sustentáveis e autossuficiência profissional.",
-    "cor": "bg-emerald-800",
+    "cor": "bg-emerald-600",
     "materiaisEnvio": [
       "Estratégias de Divulgação profissional",
       "Sistema de Acompanhamento de KPI's",

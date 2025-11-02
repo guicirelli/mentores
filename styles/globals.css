@@ -18,10 +18,12 @@
 body {
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
+  background-color: white;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: white;
 }
 
 @layer components {
@@ -48,9 +50,8 @@ html {
 
   /* Cards */
   .card {
-    @apply bg-white dark:bg-gray-800 rounded-xl shadow-md 
-           hover:shadow-xl transition-all duration-300 border border-gray-100 
-           dark:border-gray-700;
+    @apply bg-white rounded-xl shadow-md 
+           hover:shadow-xl transition-all duration-300 border border-gray-100;
   }
 
   .card-interactive {
@@ -59,14 +60,25 @@ html {
 
   /* Inputs */
   .input {
-    @apply w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 
+    @apply w-full px-4 py-2.5 border border-gray-300
            rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent
-           transition-all duration-200 bg-white dark:bg-gray-800
-           placeholder:text-gray-400 dark:placeholder:text-gray-500;
+           transition-all duration-200 bg-white text-gray-900
+           placeholder:text-gray-500;
   }
 
   .textarea {
     @apply input resize-none;
+  }
+
+  /* Input Date - Melhor visibilidade */
+  input[type="date"] {
+    @apply text-gray-900;
+    min-height: 44px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    @apply cursor-pointer opacity-60 hover:opacity-100;
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(120deg);
   }
 
   /* Badges */
@@ -75,15 +87,15 @@ html {
   }
 
   .badge-success {
-    @apply bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400;
+    @apply bg-green-100 text-green-700;
   }
 
   .badge-warning {
-    @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400;
+    @apply bg-yellow-100 text-yellow-700;
   }
 
   .badge-info {
-    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400;
+    @apply bg-emerald-100 text-emerald-700;
   }
 
   /* Seções */
@@ -119,7 +131,7 @@ html {
 
   /* Prosa */
   .prose {
-    @apply text-base leading-relaxed text-gray-700 dark:text-gray-300;
+    @apply text-base leading-relaxed text-gray-700;
   }
 
   /* Scrollbar customizada */
@@ -129,15 +141,15 @@ html {
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    @apply bg-gray-100 dark:bg-gray-800;
+    @apply bg-gray-100;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+    @apply bg-gray-300 rounded-full;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-400 dark:bg-gray-500;
+    @apply bg-gray-400;
   }
 }
 
@@ -220,5 +232,10 @@ html {
 /* Focus visible melhorado */
 :focus-visible {
   @apply outline-none ring-2 ring-emerald-500 ring-offset-2;
+}
+
+/* Gradiente radial personalizado */
+.bg-gradient-radial {
+  background-image: radial-gradient(var(--tw-gradient-stops));
 }
 
